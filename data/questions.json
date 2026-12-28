@@ -1,0 +1,6 @@
+[
+  { "slug": "budget-airlines-offer-value-ko", "path": "budget", "short": "가성비" },
+  { "slug": "airlines-long-haul-international-flights-ko", "path": "long", "short": "장거리", "wide": true },
+  { "slug": "travel-airlines-best-general", "path": "ontime", "short": "정시 운항" },
+  { "slug": "travel-best-general-2", "path": "happy", "short": "고객만족도" }
+]

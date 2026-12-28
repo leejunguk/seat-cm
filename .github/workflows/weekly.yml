@@ -1,0 +1,37 @@
+name: weekly
+on:
+  schedule: [{ cron: '0 21 * * 1' }] # 화요일 아침 6시(한국)
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: pages }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - name: 새 주의 답 받기
+        if: github.event_name != 'push'
+        continue-on-error: true # 받지 못하면 저장해 둔 주로 만든다
+        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
+        run: npm run collect
+      - run: npm test
+      - name: 새 답 저장
+        if: github.event_name != 'push'
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/answers
+          git diff --cached --quiet || (git commit -m "새 주의 AI 답 추가" && git push)
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm run build
+        env: { SITE_URL: '${{ steps.pages.outputs.origin }}', BASE_PATH: '${{ steps.pages.outputs.base_path }}' }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4

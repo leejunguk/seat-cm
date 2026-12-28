@@ -1,0 +1,19 @@
+{
+  "name": "genrank-seat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "dev": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/do-hyeon": "^5.3.1",
+    "@fontsource/ibm-plex-sans-kr": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "esbuild": "^0.28.2"
+  }
+}
