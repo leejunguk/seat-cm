@@ -21,7 +21,7 @@ a{color:inherit;text-underline-offset:3px}button,input,textarea{font:inherit;col
 .who{display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 13px;border:1.500px solid var(--line);border-radius:8px;background:var(--bg)}.who i{width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #0004}.who em{font-style:normal;font-size:15px;font-weight:600}.who[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.add{border-style:dashed;color:var(--soft)}
 em.ok,.cm.ok{color:var(--ok)}em.tight,.cm.tight{color:var(--tight)}em.maybe,em.no,.cm.maybe,.cm.no{color:var(--bad)}
 #together{margin-top:10px;font-size:16px}
-#me{margin-top:14px;padding:14px 16px 8px;border-left:6px solid var(--c);background:var(--pale)}
+#me{margin-top:14px;padding:14px 16px 8px;border-radius:8px;background:var(--pale)}
 .f{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}.f output{font-weight:600;font-variant-numeric:tabular-nums}.f input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--navy)}
 .nm1{display:flex;gap:10px;align-items:center;margin-bottom:10px}.nm1 input{flex:1;min-width:0;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
 .txt{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;color:var(--soft)}
